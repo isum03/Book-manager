@@ -1,0 +1,79 @@
+<div class="book-container">
+  <!-- Header Section -->
+  <div class="header">
+    <h1>📚 Book Inventory Management System</h1>
+    <p>Manage your library collection in real-time.</p>
+  </div>
+  <!--contains form and book list -->
+  <div class="grid-layout">
+    <!-- card to add and edit forms -->
+    <div class="card form-card">
+      <h3>{{ isEditMode ? '📝 Edit Book' : '➕ Add New Book' }}</h3>
+      <form (ngSubmit)="onSubmit(bookForm)" #bookForm="ngForm">
+        <div class="form-group">
+          <label>Book Title</label>
+          <input type="text" [(ngModel)]="currentBook.title" name="title" placeholder="e.g. The Great Gatsby" required>
+        </div>
+
+        <div class="form-group">
+          <label>Author</label>
+          <input type="text" [(ngModel)]="currentBook.author" name="author" placeholder="e.g. F. Scott Fitzgerald" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>ISBN</label>
+            <input type="text" [(ngModel)]="currentBook.isbn" name="isbn" placeholder="13-digit code">
+          </div>
+          <div class="form-group">
+            <label>Publication Date</label>
+            <input type="date" [(ngModel)]="currentBook.publicationDate" name="pubDate">
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button type="submit" class="btn-save" [disabled]="!bookForm.valid || pending">
+            {{ isEditMode ? 'Update Changes' : 'Save Book' }}
+          </button>
+          <button type="button" class="btn-cancel" (click)="resetForm(bookForm)" *ngIf="isEditMode">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+    <!--display book list -->
+    <div class="card list-card">
+      <h3>Current Collection</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Author</th>
+              <th>ISBN</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let b of books">
+              <td><strong>{{ b.title }}</strong></td>
+              <td>{{ b.author }}</td>
+              <td><code class="isbn-tag">{{ b.isbn || 'N/A' }}</code></td>
+              <td class="actions">
+                <button class="btn-edit" (click)="editBook(b)" title="Edit">
+                  Edit
+                </button>
+                <button type="button" [disabled]="pending" (click)="deleteBook(b.id)">
+                  Delete
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="books.length === 0">
+              <td colspan="4" class="empty-state">No books found. Add one to get started!</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

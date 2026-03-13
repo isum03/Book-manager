@@ -1,0 +1,133 @@
+.book-container { 
+    padding: 2rem; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    font-family: 'Segoe UI', sans-serif; 
+}
+.header { 
+    margin-bottom: 2rem; 
+    border-bottom: 2px solid #eee; 
+    padding-bottom: 1rem; 
+}
+.grid-layout { 
+    display: grid; 
+    grid-template-columns: 1fr 2fr; 
+    gap: 2rem; 
+}
+
+.card { 
+    background: white; 
+    border-radius: 12px; 
+    padding: 1.5rem; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08); 
+}
+h3 { 
+    margin-top: 0; 
+    color: #333; 
+    font-size: 1.2rem; 
+    margin-bottom: 1.5rem; 
+}
+
+.form-group { 
+    margin-bottom: 1.2rem; 
+}
+.form-group label { 
+    display: block; 
+    margin-bottom: 0.5rem; 
+    font-weight: 600; 
+    color: #666; 
+    font-size: 0.9rem; 
+}
+input { 
+    width: 100%; 
+    padding: 0.8rem; 
+    border: 1px solid #ddd; 
+    border-radius: 6px; 
+    box-sizing: border-box; 
+}
+.form-row { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 1rem; 
+}
+
+.button-group { 
+    display: flex; 
+    gap: 0.5rem; 
+    margin-top: 1rem; 
+}
+button { 
+    cursor: pointer; 
+    border: none; 
+    border-radius: 6px; 
+    padding: 0.8rem 1.2rem; 
+    font-weight: 600; 
+    transition: 0.2s; 
+}
+.btn-save { 
+    background: #1f8749; 
+    color: white; 
+    flex-grow: 1; 
+}
+.btn-save:hover { 
+    background: #155e43; 
+}
+.btn-save:disabled { 
+    background: #a5a2e0; 
+}
+.btn-cancel { 
+    background: #ef4444; color: white; 
+}
+
+.table-wrapper { 
+    overflow-x: auto; 
+}
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    text-align: left; 
+}
+th { 
+    padding: 1rem; 
+    background: #f8fafc; 
+    color:#64748b; 
+    font-size: 0.85rem; 
+    text-transform: uppercase; 
+}
+td { 
+    padding: 1rem; 
+    border-bottom: 1px solid #f1f5f9; 
+}
+.isbn-tag { 
+    background: #f1f5f9; 
+    padding: 2px 6px; 
+    border-radius: 4px; 
+    font-size: 0.8rem; 
+}
+
+.btn-edit { 
+    background: #eae4db; 
+    color: rgb(8, 8, 8); 
+    margin-right: 5px; 
+}
+.btn-edit:hover { 
+    background: #2b26bb; 
+}
+.btn-delete { 
+    background: #f3ebeb; 
+    color: white; 
+}
+.btn-delete:hover { 
+    background: #b41c1c; 
+}
+.empty-state { 
+    text-align: center; 
+    padding: 3rem; 
+    color: #94a3b8; 
+}
+
+@media (max-width: 900px) { 
+    .grid-layout { 
+        grid-template-columns: 1fr; 
+    } 
+}
